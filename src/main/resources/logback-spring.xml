@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration scan="true" scanPeriod="60 seconds" debug="false">
+    <property name="log.appName" value="monitor-prometheus-demo"/>
+    <property name="log.path" value="/data/logs/alert-converter"/>
+    <property name="log.maxHistory" value="15"/>
+    <property name="log.maxFileSize" value="500MB"/>
+    <property name="log.totalSizeCap" value="50GB"/>
+    <property name="log.pattern" value="%d{yyyy-MM-dd HH:mm:ss.SSS} | %level | %thread | %X{clientIp} | %X{traceId} | %X{rpcId} | %c.%M:%L | %msg%n"/>
+    <property name="log.level" value="INFO"/>
+    <appender name="stdout" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${log.pattern}</pattern>
+        </encoder>
+        <layout class="ch.qos.logback.classic.PatternLayout">
+            <pattern>${log.pattern}</pattern>
+        </layout>
+    </appender>
+    <appender name="appLogAppender" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${log.path}/${log.appName}.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${log.path}/${log.appName}.log.%d{yyyy-MM-dd}.%i</fileNamePattern>
+            <MaxHistory>${log.maxHistory}</MaxHistory>
+            <totalSizeCap>${log.totalSizeCap}</totalSizeCap>
+            <timeBasedFileNamingAndTriggeringPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
+                <maxFileSize>100MB</maxFileSize>
+            </timeBasedFileNamingAndTriggeringPolicy>
+        </rollingPolicy>
+        <layout class="ch.qos.logback.classic.PatternLayout">
+            <pattern>${log.pattern}</pattern>
+        </layout>
+    </appender>
+
+<!--    <logger name="com.prometheus.demo" level="DEBUG" />-->
+<!--    <logger name="org.springframework" level="DEBUG" additivity="false"/>-->
+
+    <root level="INFO" >
+        <appender-ref ref="stdout" />
+        <appender-ref ref="appLogAppender" />
+    </root>
+
+</configuration>

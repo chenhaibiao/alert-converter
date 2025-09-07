@@ -1,0 +1,45 @@
+server:
+  port: 8080
+  tomcat:
+    max-threads: 800
+    max-swallow-size: -1
+    accesslog:
+      enabled: true
+      pattern: '%{X-Forwarded-For}i %l %u [%{yyyy-MM-dd HH:mm:ss:mmm}t] "%r" %s %b %D "%{HTTP_X_UP_CALLING_LINE_ID}i" "%{x-up-calling-line-id}i" "%{User-Agent}i"'
+      directory: /data/logs/alert-converter
+spring:
+  http:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 5MB
+      max-request-size: 10MB
+  main:
+    allow-bean-definition-overriding: true
+  application:
+    name: alert-converter
+  jackson:
+    dateFormat: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    serialization.FAIL_ON_UNWRAPPED_TYPE_IDENTIFIERS: false
+  
+management:
+  endpoints:
+    web:
+      exposure:
+        include: metrics, prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+http:
+  maxTotal: 100
+  defaultMaxPerRoute: 20
+  connectTimeout: 1000
+  connectionRequestTimeout: 500
+  socketTimeout: 10000
